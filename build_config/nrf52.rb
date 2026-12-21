@@ -62,7 +62,7 @@ MRuby::CrossBuild.new(ENV["NRF52_THREAD"] == "1" ? "nrf52-thread" : "nrf52") do 
   conf.gembox "core"
   conf.gem core: "picoruby-gpio"
   conf.gem core: "picoruby-irq"
-  conf.gem core: "picoruby-rng"
+  conf.gem core: "picoruby-random"
   conf.gem core: "picoruby-adc"
   conf.gem core: "picoruby-pwm"
   conf.gem core: "picoruby-i2c"
