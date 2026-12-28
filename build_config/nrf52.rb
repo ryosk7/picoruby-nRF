@@ -51,12 +51,14 @@ MRuby::CrossBuild.new(ENV["NRF52_THREAD"] == "1" ? "nrf52-thread" : "nrf52") do 
   conf.cc.defines << "NDEBUG"
 
   conf.femtoruby(alloc_libc: false)
-  # These need a gem or a radio this board does not have. Each would take
-  # flash for its bytecode and a 4 KB block on the 224 KB disk, and that disk
-  # filling up is what left the others half written.
-  conf.shell_executables_exclude = %w(
-    dfuble dfucli dfutcp ifconfig looper nmble nmcli ntpdate ping rapicco vim
-    wifi_connect wifi_disconnect
+  # Only these go in. The others need a gem or a radio this board does not
+  # have, and each would take flash for its bytecode and a 4 KB block on the
+  # 224 KB disk; that disk filling up is what left the others half written.
+  # Listing what goes in keeps a new executable in upstream out until it is
+  # added here.
+  conf.shell_executables = %w(
+    cat cp date df dfucat free head hello install irb ls mkdir mv r2p2 rm
+    setup_rtc setup_sdcard sl tail taskstat touch uptime
   )
   conf.gembox "minimum"
   conf.gembox "core"
