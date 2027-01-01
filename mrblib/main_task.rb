@@ -1,6 +1,10 @@
 require 'machine'
 require "watchdog"
-Watchdog.disable
+begin
+  Watchdog.disable
+rescue NotImplementedError
+  # a soft reset leaves a started watchdog running
+end
 require "shell"
 require "editor"
 
